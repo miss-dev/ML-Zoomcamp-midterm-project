@@ -2,9 +2,11 @@ import pickle
 import numpy as np
 from flask import Flask, request, jsonify
 
+#loading the saved model
 with open('model.bin', 'rb') as f_in:
     w0, w = pickle.load(f_in)
 
+# app name
 app = Flask('Student_Grade_Predictor')
 
 features = [
@@ -15,6 +17,7 @@ features = [
     'sample_question_papers_practiced'
 ]
 
+# 
 @app.route('/predict', methods=['POST'])
 
 def predict():
@@ -30,5 +33,6 @@ def predict():
 
     return jsonify({'performance_index': round(pred, 2)})
 
+#
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0', port=9696)

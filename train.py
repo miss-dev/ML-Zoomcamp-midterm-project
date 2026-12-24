@@ -50,5 +50,6 @@ rmse = root_mean_squared_error(y_test, y_pred)
 
 print(rmse)
 
+# saving the model as a bin file
 with open('model.bin', 'wb') as f_out:
     pickle.dump((w0, w), f_out)
